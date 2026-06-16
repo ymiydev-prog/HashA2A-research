@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Agent — AI Research Agent</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "@hashgraph/sdk": "/esm/@hashgraph/sdk@2.81.0",
+            "hashconnect": "/esm/hashconnect@3.0.14"
+        }
+    }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 min-h-screen text-white flex flex-col">
+
+<div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+
+<header class="bg-slate-800/80 border-b border-slate-700 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="text-xl">🤖</span>
+            <h1 class="text-lg font-bold">Research Agent</h1>
+        </div>
+        <button id="wallet-btn" class="text-sm bg-blue-600 hover:bg-blue-700 transition px-4 py-2 rounded-lg font-medium disabled:opacity-50">Connect Wallet</button>
+    </div>
+</header>
+
+<main class="flex-1 max-w-3xl mx-auto w-full flex flex-col overflow-hidden">
+    <div id="chat-box" class="flex-1 overflow-y-auto px-4 py-6 space-y-4"></div>
+
+    <div class="border-t border-slate-700 bg-slate-800/80 px-4 py-3">
+        <div class="max-w-3xl mx-auto flex gap-2">
+            <input id="chat-input" type="text" placeholder="Paste a URL or ask anything... (e.g. &quot;transcribe this video https://...&quot;)" class="flex-1 bg-slate-700 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button id="send-btn" class="bg-blue-600 hover:bg-blue-700 transition px-5 py-3 rounded-xl font-medium text-sm disabled:opacity-50">Send</button>
+        </div>
+        <p class="text-xs text-slate-600 mt-1.5 text-center">Supported: YouTube, articles, Reddit, GitHub, PDFs</p>
+    </div>
+</main>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
